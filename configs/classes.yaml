@@ -1,4 +1,4 @@
-# SafeRoute class taxonomy (final scope: 10 classes).
+# SafeRoute class taxonomy (final scope: 12 classes: 10 sign classes plus NOT_SIGN and OTHER_SIGN).
 # Index order is the contract shared by the CNN, ONNX export and the API.
 # tier: 1 = critical regulatory, 2 = speed limit, 3 = warning, 0 = no alert
 # Data source: GTSRB (scripts/import_gtsrb.py). The 6 classes from the original 16-class

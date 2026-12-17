@@ -25,7 +25,7 @@ read the size from the ONNX file and adds `SAFEROUTE_ORT_THREADS` (3 or 4 on the
 git apply sprint1/detector_engine_img_size.patch
 source .venv/bin/activate
 uv pip install pytest onnxslim
-python -m pytest -q          # expect: 22 passed, 1 skipped
+python -m pytest -q          # expect: 23 passed
 ```
 
 ## 2. Check the environment and data

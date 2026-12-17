@@ -34,7 +34,7 @@ sudo apt-get install -y libgl1 libxkbcommon-x11-0 libxkbcommon0 libegl1 libfontc
 ## 2. Models
 | File | What | How it was made |
 |---|---|---|
-| `models/baseline_cnn.onnx` | 10-class sign classifier (64 x 64 crops) | `scripts/train_baseline.py`, `scripts/export_onnx.py` |
+| `models/baseline_cnn.onnx` | 12-class sign classifier (10 sign classes plus NOT_SIGN and OTHER_SIGN, 64 x 64 crops) | `scripts/train_baseline.py`, `scripts/export_onnx.py` |
 | `models/detector_yolo11n.onnx` / `.pt` | 1-class traffic-sign detector (640 x 640) | Ultralytics YOLO11n, `scripts/export_detector.py` (with parity check) |
 
 ## 3. Run the backend
@@ -88,7 +88,7 @@ Results are written to `reports/`.
 
 ## 7. Repository layout
 ```
-configs/classes.yaml        10 classes and alert tiers
+configs/classes.yaml        12 classes (10 signs + NOT_SIGN, OTHER_SIGN) and alert tiers
 saferoute/vision/           detector_engine, classifier_engine, cascade, tracker, baseline_cnn, datasets
 saferoute/api/main.py       FastAPI application
 saferoute/data_access/      SQLAlchemy models and repositories
