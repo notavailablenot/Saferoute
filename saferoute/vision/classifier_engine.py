@@ -5,6 +5,7 @@ the training transforms in saferoute/vision/datasets.py exactly.
 """
 import hashlib
 import io
+import os
 import time
 from pathlib import Path
 
@@ -14,6 +15,15 @@ from PIL import Image
 
 MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
 STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
+
+
+def session_options() -> ort.SessionOptions:
+    """ORT options; SAFEROUTE_ORT_THREADS sets intra-op threads (e.g. 3 or 4 on the Pi 4)."""
+    so = ort.SessionOptions()
+    threads = int(os.environ.get("SAFEROUTE_ORT_THREADS", "0"))
+    if threads > 0:
+        so.intra_op_num_threads = threads
+    return so
 
 
 def sha256_of(path: Path) -> str:
@@ -28,7 +38,8 @@ class ClassifierEngine:
     def __init__(self, model_path: Path, class_names: list[str], img_size: int = 64):
         providers = [p for p in ("CUDAExecutionProvider", "CPUExecutionProvider")
                      if p in ort.get_available_providers()]
-        self.session = ort.InferenceSession(str(model_path), providers=providers)
+        self.session = ort.InferenceSession(str(model_path), sess_options=session_options(),
+                                            providers=providers)
         self.input_name = self.session.get_inputs()[0].name
         self.class_names = class_names
         self.img_size = img_size

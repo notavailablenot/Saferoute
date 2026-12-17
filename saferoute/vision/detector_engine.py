@@ -15,7 +15,7 @@ import cv2
 import numpy as np
 import onnxruntime as ort
 
-from saferoute.vision.classifier_engine import sha256_of
+from saferoute.vision.classifier_engine import session_options, sha256_of
 
 
 def letterbox(img: np.ndarray, size: int = 640, color: int = 114):
@@ -56,11 +56,15 @@ def nms(boxes: np.ndarray, scores: np.ndarray, iou_thr: float) -> list[int]:
 
 class DetectorEngine:
     def __init__(self, model_path: Path, conf: float = 0.35, iou: float = 0.5,
-                 img_size: int = 640, max_det: int = 50):
+                 img_size: int | None = None, max_det: int = 50):
         providers = [p for p in ("CUDAExecutionProvider", "CPUExecutionProvider")
                      if p in ort.get_available_providers()]
-        self.session = ort.InferenceSession(str(model_path), providers=providers)
+        self.session = ort.InferenceSession(str(model_path), sess_options=session_options(),
+                                            providers=providers)
         self.input_name = self.session.get_inputs()[0].name
+        if img_size is None:  # static export (1, 3, S, S): read S from the model, else 640
+            shape = self.session.get_inputs()[0].shape
+            img_size = shape[-1] if isinstance(shape[-1], int) else 640
         self.provider = self.session.get_providers()[0]
         self.model_hash = sha256_of(Path(model_path))
         self.conf, self.iou, self.img_size, self.max_det = conf, iou, img_size, max_det
