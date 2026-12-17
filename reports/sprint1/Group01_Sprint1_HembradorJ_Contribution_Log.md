@@ -9,12 +9,13 @@
 
 | Task (schedule) | Status | Evidence | Hours |
 |---|---|---|---|
-| 1.5 Retrain YOLO11n at 320 and 416 | Done | reports/sprint1/train_320.json, train_416.json | [FILL] |
-| 1.6 FP32 ONNX export (640, 416, 320) with parity | Done | reports/sprint1/export.json, parity_*.json | [FILL] |
-| 1.8 Pi footage and calibration manifest (with Avengoza) | Not done yet | calib/calib_manifest.csv, calib_summary.json | [FILL] |
-| Support 1.7: model hand-off to Ledda | Done | handoff/sprint1_models.zip | [FILL] |
-| Group deliverable 3: sample dataset | Done | handoff/Group01_Sprint1_sample_dataset.zip | [FILL] |
-| DetectorEngine fix so the API can serve 320 and 416 models | Done | saferoute/vision/detector_engine.py, classifier_engine.py | [FILL] |
+| 1.5 Retrain YOLO11n at 320 and 416 | Done | reports/sprint1/train_320.json, train_416.json | ~3 |
+| 1.6 FP32 ONNX export (640, 416, 320) with parity | Done | reports/sprint1/export.json, parity_*.json | ~3 |
+| 1.8 Pi footage and calibration manifest (with Avengoza) | Not done yet | calib/calib_manifest.csv, calib_summary.json | ~1.5 |
+| Support 1.7: model hand-off to Ledda | Done | handoff/sprint1_models.zip | ~1 |
+| Group deliverable 3: sample dataset | Done | handoff/Group01_Sprint1_sample_dataset.zip | ~1.5 |
+| DetectorEngine fix so the API can serve 320 and 416 models | Done | saferoute/vision/detector_engine.py, classifier_engine.py | ~2.5 |
+| Raspberry Pi scripts added to the repo (pi/) | Done | pi/ | ~0.5 |
 | Code review video: joining the three parts | [FILL] | Group01_Sprint1_CodeReview.mp4 | [FILL] |
 
 ## Results
@@ -35,6 +36,16 @@ Accuracy on the validation split (confidence 0.35):
 | detector_yolo11n_320.onnx | 320 | 0.8191 | 0.8462 | 0.8942 | 0.7463 | 18.49 |
 | lab6_reexport_320.onnx | 320 | 0.8882 | 0.7857 | 0.8761 | 0.7084 | 26.58 |
 
+Accuracy on the test split (159 images, 185 signs, confidence 0.35, ONNX Runtime on the CPU):
+
+| Model | Size | Precision | Recall | mAP@0.5 | mAP@0.5:0.95 | PC ms |
+|---|---|---|---|---|---|---|
+| detector_yolo11n_640.onnx | 640 | 0.822 | 0.8486 | 0.8924 | 0.7719 | 37.26 |
+| detector_yolo11n_416.onnx | 416 | 0.7162 | 0.8595 | 0.8488 | 0.694 | 15.08 |
+| detector_yolo11n_320.onnx | 320 | 0.8154 | 0.8595 | 0.8891 | 0.7424 | 9.79 |
+
+The test split was held out and run once, at the end, after the validation results above.
+
 - **Calibration set:** 200 PauloLab train images, 0 Pi frames, 500 classifier crops, seed 42.
 
 ## Problems and how I solved them
@@ -42,10 +53,15 @@ Accuracy on the validation split (confidence 0.35):
 - The Lab 6 320 detector was the 640-trained model re-exported at 320, not a retrain. I retrained at 320 and 416 from the CPE178P weights and compared them on the same split.
 - The API's DetectorEngine always letterboxed to 640, so a 320 model could not be served. I changed it to read the input size from the ONNX file and added a thread-count setting; the repo tests still pass.
 - The Lab 6 INT8 models were calibrated on random data, so I did not use them and built a real calibration manifest for Sprint 2.
-- [FILL: anything that went wrong on your PC, e.g. CUDA, memory, a missing file]
+- The first parity run used the GPU provider and 640 failed on one small box (IoU 0.970). I re-ran it on the CPU, which is what the Pi uses, and all three sizes passed.
 
 ## Commits
 
+- 3f54e52 2026-12-18 Fix docs: 12 classes, and 23 passed as the expected test result
+- 001637b 2026-12-18 Add Sprint 1 test-split evaluation (CPU)
+- fa24917 2026-12-18 Add Raspberry Pi scripts from the Sprint 1 package
+- a40bc1f 2026-12-17 Add retrained YOLO11n detectors at 320 and 416 (FP32 ONNX and weights)
+- bc18ccc 2026-12-17 Add Sprint 1 contribution log (Hembrador)
 - 78c1f58 2026-12-17 Add Sprint 1 results and partial calibration manifest
 - 862a5e3 2026-12-17 Add Sprint 1 model scripts (tasks 1.5, 1.6, 1.8)
 - 50ed3ab 2026-12-17 Read detector input size from the ONNX file; add SAFEROUTE_ORT_THREADS
