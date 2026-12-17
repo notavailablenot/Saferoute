@@ -1,0 +1,59 @@
+{
+  "split": "test",
+  "rows": [
+    {
+      "images": 159,
+      "instances": 185,
+      "operating_conf": 0.35,
+      "precision": 0.822,
+      "recall": 0.8486,
+      "f1": 0.8351,
+      "tp": 157,
+      "fp": 34,
+      "fn": 28,
+      "map50": 0.8924,
+      "map50_95": 0.7719,
+      "model": "detector_yolo11n_640.onnx",
+      "size": 640,
+      "sha256": "57b2b6eb3063dbbc702dea9cfb561bcbdbb65e97ea9dee5e74fcc97af9b72afe",
+      "provider": "CPUExecutionProvider",
+      "pc_mean_inference_ms": 37.26
+    },
+    {
+      "images": 159,
+      "instances": 185,
+      "operating_conf": 0.35,
+      "precision": 0.7162,
+      "recall": 0.8595,
+      "f1": 0.7813,
+      "tp": 159,
+      "fp": 63,
+      "fn": 26,
+      "map50": 0.8488,
+      "map50_95": 0.694,
+      "model": "detector_yolo11n_416.onnx",
+      "size": 416,
+      "sha256": "43741d79cc53002833f6e9fc9af390aad1d62c8db5e593cf4a4e9acdd1c3e056",
+      "provider": "CPUExecutionProvider",
+      "pc_mean_inference_ms": 15.08
+    },
+    {
+      "images": 159,
+      "instances": 185,
+      "operating_conf": 0.35,
+      "precision": 0.8154,
+      "recall": 0.8595,
+      "f1": 0.8368,
+      "tp": 159,
+      "fp": 36,
+      "fn": 26,
+      "map50": 0.8891,
+      "map50_95": 0.7424,
+      "model": "detector_yolo11n_320.onnx",
+      "size": 320,
+      "sha256": "4b861514d61f8faac1f91196078b3be73c793242f996730a605f95633140ca6f",
+      "provider": "CPUExecutionProvider",
+      "pc_mean_inference_ms": 9.79
+    }
+  ]
+}
