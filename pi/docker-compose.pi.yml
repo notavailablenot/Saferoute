@@ -1,0 +1,13 @@
+# Pi override for the repo's docker-compose.yml (schedule tasks 1.7 and 1.9).
+# Copy into the repo root on the Pi, then:
+#   DET=detector_yolo11n_320.onnx THREADS=4 docker compose -f docker-compose.yml -f docker-compose.pi.yml up -d --build
+# The base file publishes 127.0.0.1:8000 only; this adds the LAN port 8001 so a laptop can run the
+# client benchmark:  python scripts/benchmark.py api --url http://saferoute-pi.local:8001 ...
+services:
+  api:
+    ports:
+      - "0.0.0.0:8001:8000"
+    environment:
+      SAFEROUTE_DET_MODEL: /app/models/${DET:-detector_yolo11n_320.onnx}
+      SAFEROUTE_ORT_THREADS: "${THREADS:-4}"
+    mem_limit: 512m          # the proposal's container memory budget; the container is killed if it goes over
