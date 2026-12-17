@@ -1,0 +1,17 @@
+{
+  "size": 320,
+  "base_weights": "models/detector_yolo11n.pt",
+  "base_sha256": "bd6254d6cd9ce0eaf8560e70aae150ec9eb5e79f971efa8f25343a44385f17ad",
+  "epochs": 40,
+  "batch": 16,
+  "seed": 42,
+  "out": "models/detector_yolo11n_320.pt",
+  "out_sha256": "0a4735289923e2fb27ec7a7171c0e4a8c97d4a13f31f46eebbe967a99e7add2d",
+  "minutes": 4.1,
+  "val": {
+    "precision": 0.9131,
+    "recall": 0.8085,
+    "map50": 0.8937,
+    "map50_95": 0.7462
+  }
+}

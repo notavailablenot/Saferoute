@@ -1,0 +1,109 @@
+{
+  "detector_640": {
+    "file": "models/detector_yolo11n_640.onnx",
+    "bytes": 10604604,
+    "sha256": "57b2b6eb3063dbbc702dea9cfb561bcbdbb65e97ea9dee5e74fcc97af9b72afe",
+    "opset": 17,
+    "inputs": [
+      {
+        "name": "images",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "output0",
+        "shape": [
+          1,
+          5,
+          8400
+        ]
+      }
+    ]
+  },
+  "detector_416": {
+    "file": "models/detector_yolo11n_416.onnx",
+    "bytes": 10507530,
+    "sha256": "43741d79cc53002833f6e9fc9af390aad1d62c8db5e593cf4a4e9acdd1c3e056",
+    "opset": 17,
+    "inputs": [
+      {
+        "name": "images",
+        "shape": [
+          1,
+          3,
+          416,
+          416
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "output0",
+        "shape": [
+          1,
+          5,
+          3549
+        ]
+      }
+    ]
+  },
+  "detector_320": {
+    "file": "models/detector_yolo11n_320.onnx",
+    "bytes": 10478520,
+    "sha256": "4b861514d61f8faac1f91196078b3be73c793242f996730a605f95633140ca6f",
+    "opset": 17,
+    "inputs": [
+      {
+        "name": "images",
+        "shape": [
+          1,
+          3,
+          320,
+          320
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "output0",
+        "shape": [
+          1,
+          5,
+          2100
+        ]
+      }
+    ]
+  },
+  "classifier_64": {
+    "file": "models/baseline_cnn.onnx",
+    "bytes": 8797346,
+    "sha256": "0f1f79e963b8e768c3a390a0300bca498392dc0c9db6218209cc94446fb4b3bb",
+    "opset": 18,
+    "inputs": [
+      {
+        "name": "input",
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "logits",
+        "shape": [
+          1,
+          12
+        ]
+      }
+    ]
+  }
+}

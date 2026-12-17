@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "detector_paulolab_train": 200,
+  "detector_pi_frames": 0,
+  "classifier_crops": 500,
+  "classifier_per_class": {
+    "NOT_SIGN": 42,
+    "NO_ENTRY": 42,
+    "OTHER_SIGN": 42,
+    "PEDESTRIAN_CROSSING": 42,
+    "SCHOOL_ZONE": 42,
+    "SPEED_LIMIT_100": 42,
+    "SPEED_LIMIT_20": 42,
+    "SPEED_LIMIT_30": 42,
+    "SPEED_LIMIT_60": 41,
+    "SPEED_LIMIT_80": 41,
+    "STOP": 41,
+    "YIELD": 41
+  },
+  "complete": false
+}

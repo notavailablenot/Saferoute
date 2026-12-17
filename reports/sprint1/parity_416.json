@@ -1,0 +1,22 @@
+{
+  "size": 416,
+  "onnx": "detector_yolo11n_416.onnx",
+  "onnx_sha256": "43741d79cc53002833f6e9fc9af390aad1d62c8db5e593cf4a4e9acdd1c3e056",
+  "pt": "detector_yolo11n_416.pt",
+  "images": 30,
+  "boxes_compared": 42,
+  "A_export_fidelity": {
+    "same_box_count": "30/30",
+    "min_iou": 1.0,
+    "mean_iou": 1.0,
+    "raw_output_max_abs_diff": 0.0013,
+    "pass": true
+  },
+  "B_pre_post": {
+    "same_box_count": "30/30",
+    "min_iou": 0.9936,
+    "max_px_diff": 0.05,
+    "pass": true
+  },
+  "pass": true
+}
